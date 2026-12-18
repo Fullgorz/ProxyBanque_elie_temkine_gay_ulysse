@@ -1,6 +1,5 @@
 package org.formation.proxybanque.service;
 
-import jakarta.annotation.PostConstruct;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.formation.proxybanque.dto.ClientCreateDto;

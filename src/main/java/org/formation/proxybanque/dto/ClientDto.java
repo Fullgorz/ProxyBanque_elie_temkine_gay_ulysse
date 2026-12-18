@@ -1,12 +1,12 @@
 package org.formation.proxybanque.dto;
 
-import java.util.ArrayList;
+import java.util.List;
 
 public record ClientDto(
         Long id,
         String firstname,
         String lastname,
-        ArrayList<AccountDto> accounts,
+        List<AccountDto> accounts,
         String address,
         String postcode,
         String city,

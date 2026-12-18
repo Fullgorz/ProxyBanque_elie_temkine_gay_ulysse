@@ -3,10 +3,13 @@ package org.formation.proxybanque.entity;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToMany;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import java.util.ArrayList;
+import java.util.List;
 
 @Data
 @Entity
@@ -22,7 +25,9 @@ public class Client {
     @NotBlank(message = "Client needs to have a lastname")
     private String lastname;
 
-    private ArrayList<Account> accounts;
+    @OneToMany
+    @JoinColumn(name = "client_id")
+    private List<Account> accounts = new ArrayList<>();
 
     private String address;
 
