@@ -1,12 +1,13 @@
 package org.formation.proxybanque.service;
 
+import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
-import org.formation.proxybanque.dto.ClientCreateDto;
-import org.formation.proxybanque.dto.ClientDto;
-import org.formation.proxybanque.dto.ClientUpdateDto;
+import org.formation.proxybanque.dto.*;
+import org.formation.proxybanque.entity.Advisor;
 import org.formation.proxybanque.entity.Client;
 import org.formation.proxybanque.mapper.ClientMapper;
+import org.formation.proxybanque.repository.AdvisorRepository;
 import org.formation.proxybanque.repository.ClientRepository;
 import org.springframework.stereotype.Service;
 
@@ -16,6 +17,7 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class ClientServiceImpl implements ClientService{
 
+    private final AdvisorRepository advisorRepository;
     private final ClientRepository clientRepository;
     private final ClientMapper clientMapper;
 
@@ -25,9 +27,16 @@ public class ClientServiceImpl implements ClientService{
     }
 
     @Override
+    @Transactional
     public ClientDto create(ClientCreateDto dto) {
+        Advisor advisor = advisorRepository.findById(dto.advisorId())
+                .orElseThrow(() -> new EntityNotFoundException("Advisor not found with id: " + dto.advisorId()));
+
         Client entity = clientMapper.toEntity(dto);
         Client saved = clientRepository.save(entity);
+
+        advisor.getClients().add(saved);
+
         return clientMapper.toDto(saved);
     }
 

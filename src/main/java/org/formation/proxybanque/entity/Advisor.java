@@ -1,12 +1,10 @@
 package org.formation.proxybanque.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.util.ArrayList;
+import java.util.List;
 
 @Data
 @Entity
@@ -16,5 +14,7 @@ public class Advisor {
     @GeneratedValue
     private Long id;
 
-    private ArrayList<Client> clients;
+    @OneToMany
+    @JoinColumn(name = "advisor_id")
+    private List<Client> clients;
 }
