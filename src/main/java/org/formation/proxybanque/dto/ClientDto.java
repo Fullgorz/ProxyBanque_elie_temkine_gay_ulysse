@@ -6,7 +6,7 @@ public record ClientDto(
         Long id,
         String firstname,
         String lastname,
-        //ArrayList<AccountDto> accounts,
+        ArrayList<AccountDto> accounts,
         String address,
         String postcode,
         String city,
