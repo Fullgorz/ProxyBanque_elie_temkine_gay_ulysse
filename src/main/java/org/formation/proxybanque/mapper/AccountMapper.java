@@ -12,6 +12,7 @@ public interface AccountMapper {
     AccountDto toDto(Account account);
 
     @Mapping(target = "id", ignore = true)
+    @Mapping(target = "clientId", ignore = true)
     Account toEntity(AccountCreateDto dto);
 
     @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
